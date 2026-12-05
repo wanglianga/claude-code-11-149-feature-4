@@ -1,0 +1,314 @@
+{
+  "format": "rational-subdivision-project",
+  "formatVersion": 1,
+  "id": "raster-concave-u",
+  "name": "凹形 U 区 + 矩形缺口（多片合计）",
+  "domain": {
+    "minX": {
+      "__rat_rational__": true,
+      "n": "0",
+      "d": "1"
+    },
+    "minY": {
+      "__rat_rational__": true,
+      "n": "0",
+      "d": "1"
+    },
+    "maxX": {
+      "__rat_rational__": true,
+      "n": "1",
+      "d": "1"
+    },
+    "maxY": {
+      "__rat_rational__": true,
+      "n": "1",
+      "d": "1"
+    }
+  },
+  "vertices": {
+    "V-D00": {
+      "id": "V-D00",
+      "x": {
+        "__rat_rational__": true,
+        "n": "0",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "0",
+        "d": "1"
+      },
+      "kind": "corner",
+      "note": "域角（固定，不可拖动）"
+    },
+    "V-D10": {
+      "id": "V-D10",
+      "x": {
+        "__rat_rational__": true,
+        "n": "1",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "0",
+        "d": "1"
+      },
+      "kind": "corner",
+      "note": "域角（固定，不可拖动）"
+    },
+    "V-D11": {
+      "id": "V-D11",
+      "x": {
+        "__rat_rational__": true,
+        "n": "1",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "1",
+        "d": "1"
+      },
+      "kind": "corner",
+      "note": "域角（固定，不可拖动）"
+    },
+    "V-D01": {
+      "id": "V-D01",
+      "x": {
+        "__rat_rational__": true,
+        "n": "0",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "1",
+        "d": "1"
+      },
+      "kind": "corner",
+      "note": "域角（固定，不可拖动）"
+    },
+    "V-UA": {
+      "id": "V-UA",
+      "x": {
+        "__rat_rational__": true,
+        "n": "7",
+        "d": "10"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "1",
+        "d": "1"
+      },
+      "kind": "boundary",
+      "note": "U 右臂顶内点（域顶边）"
+    },
+    "V-UB": {
+      "id": "V-UB",
+      "x": {
+        "__rat_rational__": true,
+        "n": "7",
+        "d": "10"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "3",
+        "d": "10"
+      },
+      "kind": "interior",
+      "note": "U 凹角（右）"
+    },
+    "V-UC": {
+      "id": "V-UC",
+      "x": {
+        "__rat_rational__": true,
+        "n": "3",
+        "d": "10"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "3",
+        "d": "10"
+      },
+      "kind": "interior",
+      "note": "U 凹角（左）"
+    },
+    "V-UD": {
+      "id": "V-UD",
+      "x": {
+        "__rat_rational__": true,
+        "n": "3",
+        "d": "10"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "1",
+        "d": "1"
+      },
+      "kind": "boundary",
+      "note": "U 左臂顶内点（域顶边）"
+    }
+  },
+  "regions": [
+    {
+      "id": "R-U",
+      "name": "凹形 U 区",
+      "color": "#7c3aed",
+      "ring": [
+        "V-D00",
+        "V-D10",
+        "V-D11",
+        "V-UA",
+        "V-UB",
+        "V-UC",
+        "V-UD",
+        "V-D01"
+      ],
+      "lineage": {
+        "bornBy": "seed",
+        "note": "栅格凹区样例：简单凹多边形，与缺口区共三条边"
+      }
+    },
+    {
+      "id": "R-NOTCH",
+      "name": "矩形缺口区",
+      "color": "#0d9488",
+      "ring": [
+        "V-UC",
+        "V-UB",
+        "V-UA",
+        "V-UD"
+      ],
+      "lineage": {
+        "bornBy": "seed",
+        "note": "U 的缺口矩形，顶边在域边界，其余三边与 U 共边反向"
+      }
+    }
+  ],
+  "edgeRegistry": {
+    "E1": {
+      "id": "E1",
+      "key": "V-D00|V-D10",
+      "a": "V-D00",
+      "b": "V-D10",
+      "retired": false,
+      "provenance": {
+        "kind": "seed-domain",
+        "opId": "OP-CREATE",
+        "note": "初始域外边"
+      }
+    },
+    "E2": {
+      "id": "E2",
+      "key": "V-D10|V-D11",
+      "a": "V-D10",
+      "b": "V-D11",
+      "retired": false,
+      "provenance": {
+        "kind": "seed-domain",
+        "opId": "OP-CREATE",
+        "note": "初始域外边"
+      }
+    },
+    "E3": {
+      "id": "E3",
+      "key": "V-D01|V-D11",
+      "a": "V-D01",
+      "b": "V-D11",
+      "retired": true,
+      "provenance": {
+        "kind": "seed-domain",
+        "opId": "OP-CREATE",
+        "note": "初始域外边"
+      }
+    },
+    "E4": {
+      "id": "E4",
+      "key": "V-D00|V-D01",
+      "a": "V-D00",
+      "b": "V-D01",
+      "retired": false,
+      "provenance": {
+        "kind": "seed-domain",
+        "opId": "OP-CREATE",
+        "note": "初始域外边"
+      }
+    },
+    "E5": {
+      "id": "E5",
+      "key": "V-D11|V-UA",
+      "a": "V-D11",
+      "b": "V-UA",
+      "retired": false
+    },
+    "E6": {
+      "id": "E6",
+      "key": "V-UA|V-UB",
+      "a": "V-UA",
+      "b": "V-UB",
+      "retired": false
+    },
+    "E7": {
+      "id": "E7",
+      "key": "V-UB|V-UC",
+      "a": "V-UB",
+      "b": "V-UC",
+      "retired": false
+    },
+    "E8": {
+      "id": "E8",
+      "key": "V-UC|V-UD",
+      "a": "V-UC",
+      "b": "V-UD",
+      "retired": false
+    },
+    "E9": {
+      "id": "E9",
+      "key": "V-D01|V-UD",
+      "a": "V-D01",
+      "b": "V-UD",
+      "retired": false
+    },
+    "E10": {
+      "id": "E10",
+      "key": "V-UA|V-UD",
+      "a": "V-UA",
+      "b": "V-UD",
+      "retired": false
+    }
+  },
+  "edgeKeyIndex": {
+    "V-D00|V-D10": "E1",
+    "V-D10|V-D11": "E2",
+    "V-D01|V-D11": "E3",
+    "V-D00|V-D01": "E4",
+    "V-D11|V-UA": "E5",
+    "V-UA|V-UB": "E6",
+    "V-UB|V-UC": "E7",
+    "V-UC|V-UD": "E8",
+    "V-D01|V-UD": "E9",
+    "V-UA|V-UD": "E10"
+  },
+  "regionGraveyard": [],
+  "opLog": [
+    {
+      "seq": 1,
+      "opId": "OP-CREATE",
+      "kind": "create",
+      "label": "创建工程：12×6 有理闭矩形，初始一个区域",
+      "at": "2026-12-05T00:00:00.000Z",
+      "regionIds": [
+        "R-DOMAIN"
+      ],
+      "vertexIds": [
+        "V-D00",
+        "V-D10",
+        "V-D11",
+        "V-D01"
+      ],
+      "detail": "域面积 1"
+    }
+  ],
+  "seq": 10,
+  "revision": 1,
+  "createdAt": "2026-12-05T00:00:00.000Z",
+  "updatedAt": "2026-12-05T00:00:00.000Z"
+}

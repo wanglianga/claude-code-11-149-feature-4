@@ -12,6 +12,7 @@
  */
 import 'fake-indexeddb/auto';
 import { runAllChecks, type CheckResult } from '../src/core/verification';
+import { runRasterChecks } from '../src/core/raster-verification';
 import { runCanonicalChain, CANONICAL } from '../src/core/scenario';
 import { signedArea } from '../src/core/geom';
 import { ringPoints } from '../src/core/topology';
@@ -86,10 +87,12 @@ async function main(): Promise<void> {
 
   const coreChecks = runAllChecks();
   const idb = await idbChecks();
-  const all = [...coreChecks, ...idb];
+  const raster = await runRasterChecks();
+  const all = [...coreChecks, ...idb, ...raster];
 
   printChecks('核心几何/拓扑/事务/场景/往返', coreChecks);
   printChecks('IndexedDB 持久化往返', idb);
+  printChecks('分区面积栅格化（精确覆盖/规定样例/预算/取消/产物）', raster);
 
   const passed = all.filter((c) => c.pass).length;
   const failed = all.length - passed;

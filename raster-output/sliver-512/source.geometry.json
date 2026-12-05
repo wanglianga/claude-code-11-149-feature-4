@@ -1,0 +1,351 @@
+{
+  "format": "rational-subdivision-project",
+  "formatVersion": 1,
+  "id": "raster-sliver-1-1000",
+  "name": "单位方域·x=1/1000 千分之一窄条",
+  "domain": {
+    "minX": {
+      "__rat_rational__": true,
+      "n": "0",
+      "d": "1"
+    },
+    "minY": {
+      "__rat_rational__": true,
+      "n": "0",
+      "d": "1"
+    },
+    "maxX": {
+      "__rat_rational__": true,
+      "n": "1",
+      "d": "1"
+    },
+    "maxY": {
+      "__rat_rational__": true,
+      "n": "1",
+      "d": "1"
+    }
+  },
+  "vertices": {
+    "V-D00": {
+      "id": "V-D00",
+      "x": {
+        "__rat_rational__": true,
+        "n": "0",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "0",
+        "d": "1"
+      },
+      "kind": "corner",
+      "note": "域角（固定，不可拖动）"
+    },
+    "V-D10": {
+      "id": "V-D10",
+      "x": {
+        "__rat_rational__": true,
+        "n": "1",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "0",
+        "d": "1"
+      },
+      "kind": "corner",
+      "note": "域角（固定，不可拖动）"
+    },
+    "V-D11": {
+      "id": "V-D11",
+      "x": {
+        "__rat_rational__": true,
+        "n": "1",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "1",
+        "d": "1"
+      },
+      "kind": "corner",
+      "note": "域角（固定，不可拖动）"
+    },
+    "V-D01": {
+      "id": "V-D01",
+      "x": {
+        "__rat_rational__": true,
+        "n": "0",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "1",
+        "d": "1"
+      },
+      "kind": "corner",
+      "note": "域角（固定，不可拖动）"
+    },
+    "V-SA": {
+      "id": "V-SA",
+      "x": {
+        "__rat_rational__": true,
+        "n": "1",
+        "d": "1000"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "0",
+        "d": "1"
+      },
+      "kind": "boundary",
+      "note": "切分端点（op RASTER-CUT-SLIVER），位于边 V-D00-V-D10 内部"
+    },
+    "V-SB": {
+      "id": "V-SB",
+      "x": {
+        "__rat_rational__": true,
+        "n": "1",
+        "d": "1000"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "1",
+        "d": "1"
+      },
+      "kind": "boundary",
+      "note": "切分端点（op RASTER-CUT-SLIVER），位于边 V-D11-V-D01 内部"
+    }
+  },
+  "regions": [
+    {
+      "id": "R-BIG",
+      "name": "余区（x≥1/1000）",
+      "color": "#2563eb",
+      "ring": [
+        "V-SA",
+        "V-D10",
+        "V-D11",
+        "V-SB"
+      ],
+      "lineage": {
+        "bornBy": "split",
+        "opId": "RASTER-CUT-SLIVER",
+        "parentId": "R-DOMAIN",
+        "note": "由「全域地块」沿有理折线切分产生（弧侧一）"
+      }
+    },
+    {
+      "id": "R-SLIVER",
+      "name": "千分之一窄条（x≤1/1000）",
+      "color": "#e11d48",
+      "ring": [
+        "V-SA",
+        "V-SB",
+        "V-D01",
+        "V-D00"
+      ],
+      "lineage": {
+        "bornBy": "split",
+        "opId": "RASTER-CUT-SLIVER",
+        "parentId": "R-DOMAIN",
+        "note": "由「全域地块」沿有理折线切分产生（弧侧二）"
+      }
+    }
+  ],
+  "edgeRegistry": {
+    "E1": {
+      "id": "E1",
+      "key": "V-D00|V-D10",
+      "a": "V-D00",
+      "b": "V-D10",
+      "retired": true,
+      "provenance": {
+        "kind": "seed-domain",
+        "opId": "OP-CREATE",
+        "note": "初始域外边"
+      }
+    },
+    "E2": {
+      "id": "E2",
+      "key": "V-D10|V-D11",
+      "a": "V-D10",
+      "b": "V-D11",
+      "retired": false,
+      "provenance": {
+        "kind": "seed-domain",
+        "opId": "OP-CREATE",
+        "note": "初始域外边"
+      }
+    },
+    "E3": {
+      "id": "E3",
+      "key": "V-D01|V-D11",
+      "a": "V-D01",
+      "b": "V-D11",
+      "retired": true,
+      "provenance": {
+        "kind": "seed-domain",
+        "opId": "OP-CREATE",
+        "note": "初始域外边"
+      }
+    },
+    "E4": {
+      "id": "E4",
+      "key": "V-D00|V-D01",
+      "a": "V-D00",
+      "b": "V-D01",
+      "retired": false,
+      "provenance": {
+        "kind": "seed-domain",
+        "opId": "OP-CREATE",
+        "note": "初始域外边"
+      }
+    },
+    "E5": {
+      "id": "E5",
+      "key": "V-D10|V-SA",
+      "a": "V-D10",
+      "b": "V-SA",
+      "retired": false,
+      "provenance": {
+        "kind": "split-subdivided",
+        "opId": "RASTER-CUT-SLIVER",
+        "fromEdgeId": "E1",
+        "atVertexId": "V-D10",
+        "note": "原边 V-D00|V-D10 被切分点细分"
+      }
+    },
+    "E6": {
+      "id": "E6",
+      "key": "V-D11|V-SB",
+      "a": "V-D11",
+      "b": "V-SB",
+      "retired": false,
+      "provenance": {
+        "kind": "split-subdivided",
+        "opId": "RASTER-CUT-SLIVER",
+        "fromEdgeId": "E3",
+        "atVertexId": "V-D11",
+        "note": "原边 V-D01|V-D11 被切分点细分"
+      }
+    },
+    "E7": {
+      "id": "E7",
+      "key": "V-SA|V-SB",
+      "a": "V-SA",
+      "b": "V-SB",
+      "retired": false,
+      "provenance": {
+        "kind": "cut-chain",
+        "opId": "RASTER-CUT-SLIVER",
+        "note": "分区折线产生的内部共边"
+      }
+    },
+    "E8": {
+      "id": "E8",
+      "key": "V-D01|V-SB",
+      "a": "V-D01",
+      "b": "V-SB",
+      "retired": false,
+      "provenance": {
+        "kind": "split-subdivided",
+        "opId": "RASTER-CUT-SLIVER",
+        "fromEdgeId": "E3",
+        "atVertexId": "V-SB",
+        "note": "原边 V-D01|V-D11 被切分点细分"
+      }
+    },
+    "E9": {
+      "id": "E9",
+      "key": "V-D00|V-SA",
+      "a": "V-D00",
+      "b": "V-SA",
+      "retired": false,
+      "provenance": {
+        "kind": "split-subdivided",
+        "opId": "RASTER-CUT-SLIVER",
+        "fromEdgeId": "E1",
+        "atVertexId": "V-SA",
+        "note": "原边 V-D00|V-D10 被切分点细分"
+      }
+    }
+  },
+  "edgeKeyIndex": {
+    "V-D00|V-D10": "E1",
+    "V-D10|V-D11": "E2",
+    "V-D01|V-D11": "E3",
+    "V-D00|V-D01": "E4",
+    "V-D10|V-SA": "E5",
+    "V-D11|V-SB": "E6",
+    "V-SA|V-SB": "E7",
+    "V-D01|V-SB": "E8",
+    "V-D00|V-SA": "E9"
+  },
+  "regionGraveyard": [
+    {
+      "id": "R-DOMAIN",
+      "name": "全域地块",
+      "color": "#7c9eff",
+      "area": {
+        "n": "1",
+        "d": "1"
+      },
+      "reason": "split-replaced",
+      "successorIds": [
+        "R-BIG",
+        "R-SLIVER"
+      ],
+      "opId": "RASTER-CUT-SLIVER",
+      "at": "2026-12-05T02:27:34.338Z",
+      "note": "区域身份仅在切分替换时移除，来源由两个子区 lineage.parentId 与本墓碑保留"
+    }
+  ],
+  "opLog": [
+    {
+      "seq": 1,
+      "opId": "OP-CREATE",
+      "kind": "create",
+      "label": "创建工程：12×6 有理闭矩形，初始一个区域",
+      "at": "2026-12-05T00:00:00.000Z",
+      "regionIds": [
+        "R-DOMAIN"
+      ],
+      "vertexIds": [
+        "V-D00",
+        "V-D10",
+        "V-D11",
+        "V-D01"
+      ],
+      "detail": "域面积 1"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-05T02:27:34.338Z",
+      "opId": "RASTER-CUT-SLIVER",
+      "kind": "split",
+      "label": "折线分区：「全域地块」→「余区（x≥1/1000）」+「千分之一窄条（x≤1/1000）」",
+      "regionIds": [
+        "R-DOMAIN",
+        "R-BIG",
+        "R-SLIVER"
+      ],
+      "vertexIds": [
+        "V-SA",
+        "V-SB"
+      ],
+      "edgeIds": [
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "detail": "折线 2 点；新增边身份 5 条；传播修补邻环 0 个"
+    }
+  ],
+  "seq": 9,
+  "revision": 2,
+  "createdAt": "2026-12-05T00:00:00.000Z",
+  "updatedAt": "2026-12-05T02:27:34.338Z"
+}

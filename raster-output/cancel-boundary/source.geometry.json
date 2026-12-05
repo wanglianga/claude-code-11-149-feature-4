@@ -1,0 +1,187 @@
+{
+  "format": "rational-subdivision-project",
+  "formatVersion": 1,
+  "id": "proj-canonical-12x6",
+  "name": "基准域 12×6（三条竖带→中带横分→拖点→合并）",
+  "domain": {
+    "minX": {
+      "__rat_rational__": true,
+      "n": "0",
+      "d": "1"
+    },
+    "minY": {
+      "__rat_rational__": true,
+      "n": "0",
+      "d": "1"
+    },
+    "maxX": {
+      "__rat_rational__": true,
+      "n": "12",
+      "d": "1"
+    },
+    "maxY": {
+      "__rat_rational__": true,
+      "n": "6",
+      "d": "1"
+    }
+  },
+  "vertices": {
+    "V-D00": {
+      "id": "V-D00",
+      "x": {
+        "__rat_rational__": true,
+        "n": "0",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "0",
+        "d": "1"
+      },
+      "kind": "corner",
+      "note": "域角（固定，不可拖动）"
+    },
+    "V-D10": {
+      "id": "V-D10",
+      "x": {
+        "__rat_rational__": true,
+        "n": "12",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "0",
+        "d": "1"
+      },
+      "kind": "corner",
+      "note": "域角（固定，不可拖动）"
+    },
+    "V-D11": {
+      "id": "V-D11",
+      "x": {
+        "__rat_rational__": true,
+        "n": "12",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "6",
+        "d": "1"
+      },
+      "kind": "corner",
+      "note": "域角（固定，不可拖动）"
+    },
+    "V-D01": {
+      "id": "V-D01",
+      "x": {
+        "__rat_rational__": true,
+        "n": "0",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "6",
+        "d": "1"
+      },
+      "kind": "corner",
+      "note": "域角（固定，不可拖动）"
+    }
+  },
+  "regions": [
+    {
+      "id": "R-DOMAIN",
+      "name": "全域地块",
+      "color": "#7c9eff",
+      "ring": [
+        "V-D00",
+        "V-D10",
+        "V-D11",
+        "V-D01"
+      ],
+      "lineage": {
+        "bornBy": "seed",
+        "note": "初始唯一区域，即整个工作域闭矩形"
+      }
+    }
+  ],
+  "edgeRegistry": {
+    "E1": {
+      "id": "E1",
+      "key": "V-D00|V-D10",
+      "a": "V-D00",
+      "b": "V-D10",
+      "retired": false,
+      "provenance": {
+        "kind": "seed-domain",
+        "opId": "OP-CREATE",
+        "note": "初始域外边"
+      }
+    },
+    "E2": {
+      "id": "E2",
+      "key": "V-D10|V-D11",
+      "a": "V-D10",
+      "b": "V-D11",
+      "retired": false,
+      "provenance": {
+        "kind": "seed-domain",
+        "opId": "OP-CREATE",
+        "note": "初始域外边"
+      }
+    },
+    "E3": {
+      "id": "E3",
+      "key": "V-D01|V-D11",
+      "a": "V-D01",
+      "b": "V-D11",
+      "retired": false,
+      "provenance": {
+        "kind": "seed-domain",
+        "opId": "OP-CREATE",
+        "note": "初始域外边"
+      }
+    },
+    "E4": {
+      "id": "E4",
+      "key": "V-D00|V-D01",
+      "a": "V-D00",
+      "b": "V-D01",
+      "retired": false,
+      "provenance": {
+        "kind": "seed-domain",
+        "opId": "OP-CREATE",
+        "note": "初始域外边"
+      }
+    }
+  },
+  "edgeKeyIndex": {
+    "V-D00|V-D10": "E1",
+    "V-D10|V-D11": "E2",
+    "V-D01|V-D11": "E3",
+    "V-D00|V-D01": "E4"
+  },
+  "regionGraveyard": [],
+  "opLog": [
+    {
+      "seq": 1,
+      "opId": "OP-CREATE",
+      "kind": "create",
+      "label": "创建工程：12×6 有理闭矩形，初始一个区域",
+      "at": "2026-01-01T00:00:00.000Z",
+      "regionIds": [
+        "R-DOMAIN"
+      ],
+      "vertexIds": [
+        "V-D00",
+        "V-D10",
+        "V-D11",
+        "V-D01"
+      ],
+      "detail": "域面积 72"
+    }
+  ],
+  "seq": 4,
+  "revision": 1,
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z"
+}

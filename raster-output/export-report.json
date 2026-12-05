@@ -1,0 +1,478 @@
+{
+  "generatedAt": "2026-12-05T02:27:42.608Z",
+  "node": "v22.14.0",
+  "outDir": "/workspace/149-feature-4/raster-output",
+  "rasterChecks": {
+    "total": 15,
+    "failed": 0,
+    "results": [
+      {
+        "name": "栅格 D1：x+y=1 单位方域 1×1 输出，两区精确各占 1/2（非中心采样）",
+        "pass": true,
+        "detail": "R-SW=1/2 R-NE=1/2；赢家=R-SW（并列按 order 0<1）；颜色=[128,0,128]（127.5 半入=128）；和校验=0"
+      },
+      {
+        "name": "栅格 D1：2×2 输出——左下/右上两角整区，左上/右下两格各 1/2；赢家与混色均由精确分数产生",
+        "pass": true,
+        "detail": "行序 row0=顶：左上128,0,128/R-SW(1/2,1/2)；右上0,0,255/R-NE；左下255,0,0/R-SW；右下128,0,128/R-SW"
+      },
+      {
+        "name": "栅格 D2：x=1/1000 窄条在 64×64 导出中每一行首列都有非零覆盖（中心采样会漏掉）",
+        "pass": true,
+        "detail": "非零窄条像素=64/64（均 col0）；首格分数=8/125（期望 8/125）；窄条交面积合计=1/1000（期望 1/1000）；耗时 116ms"
+      },
+      {
+        "name": "栅格 D2：x=1/1000 窄条在 512×512 导出中每一行首列都有非零覆盖（中心采样会漏掉）",
+        "pass": true,
+        "detail": "非零窄条像素=512/512（均 col0）；首格分数=64/125（期望 64/125）；窄条交面积合计=1/1000（期望 1/1000）；耗时 4882ms"
+      },
+      {
+        "name": "栅格 D3：凹 U 区在 1×2 顶部像素被精确裁成两片（各 3/20），多片面积合计 3/10，身份仍为 R-U 不重复计",
+        "pass": true,
+        "detail": "U 片段数=2；各片面积=3/20+3/20；合计=3/10；U 分数=3/5；缺口=2/5；总和=1"
+      },
+      {
+        "name": "栅格 D4：负世界坐标输出矩形 [-1/2,1/2]² 与单位域部分相交；域外 3/4 归 OUTSIDE 且为赢家，不补给最近区",
+        "pass": true,
+        "detail": "R-SW=1/4；OUTSIDE=3/4；赢家=OUTSIDE；颜色=[246,184,187]（红 1/4 + 域外色 #f3f5f9 的 3/4 精确混色）"
+      },
+      {
+        "name": "栅格 D4b：平移输出矩形 [-1/4,5/4]×[-1/4,5/4] 的 2×2 网格逐像素总和为 1 且含真实 OUTSIDE 覆盖",
+        "pass": true,
+        "detail": "sumMismatch=0 domainMismatch=0；含 OUTSIDE 像素=4/4"
+      },
+      {
+        "name": "栅格 D5：共线边地图 13×7 域对齐栅格，各区交面积合计精确等于源环面积（共线边不重复计身份）",
+        "pass": true,
+        "detail": "R-E:源24 栅格24；R-M-S:源10 栅格10；R-M-N:源14 栅格14；R-W:源24 栅格24"
+      },
+      {
+        "name": "栅格 D5：共线边地图 25×13 域对齐栅格，各区交面积合计精确等于源环面积（共线边不重复计身份）",
+        "pass": true,
+        "detail": "R-E:源24 栅格24；R-M-S:源10 栅格10；R-M-N:源14 栅格14；R-W:源24 栅格24"
+      },
+      {
+        "name": "栅格预算：100000×100000（1e10 像素）被 budget-exceeded 精确拒绝，不进入计算",
+        "pass": true,
+        "detail": "code=budget-exceeded；输出 100000×100000=10000000000 像素超过预算 1000000；请减小宽高或显式调高 maxPixels（≤ 8000000）"
+      },
+      {
+        "name": "栅格规格校验：宽高非正整数与反向有理矩形均被拒绝（bad-dimensions / bad-rect）",
+        "pass": true,
+        "detail": "width=0 → bad-dimensions；反向矩形 → bad-rect"
+      },
+      {
+        "name": "栅格取消：第 2 行后取消，结果 status=cancelled、completedRows=2、已算 4096 像素，partial 记录明确行边界且 claimable=false",
+        "pass": true,
+        "detail": "status=cancelled completedRows=2 cells=4096；边界 nextRow=2；partial 自检 ok=true"
+      },
+      {
+        "name": "赢家规则：三区完全并列取稳定区域号最小者 A；区与 OUTSIDE 并列时区胜（OUTSIDE 最后）；OUTSIDE 多数时 OUTSIDE 胜",
+        "pass": true,
+        "detail": "三并列→A；区/外并列→A；外多数→OUTSIDE"
+      },
+      {
+        "name": "混色精确半入：红(255,0,0) 与蓝(0,0,255) 各半 → [128,0,128]（四舍五入，非浮点平均截断）",
+        "pass": true,
+        "detail": "mix=[128,0,128]"
+      },
+      {
+        "name": "交付产物：spec/coverage/categories/confirmation 结构完整，覆盖 JSON 复核总和/赢家/混色全对且可 JSON 往返",
+        "pass": true,
+        "detail": "artifactCheck=true（sum=0 winner=0 color=0）；类别数=3；RGB 字节=12"
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "dir": "diagonal-1x1",
+      "kind": "complete",
+      "scenarioId": "diagonal-x-y-1",
+      "spec": {
+        "width": 1,
+        "height": 1
+      },
+      "status": "complete",
+      "cells": 1,
+      "artifactCheck": {
+        "ok": true,
+        "sumFailures": 0,
+        "winnerFailures": 0,
+        "colorFailures": 0
+      },
+      "files": [
+        "source.geometry.json",
+        "raster-spec.json",
+        "raster-coverage.json",
+        "raster-categories.json",
+        "color.png",
+        "category.png",
+        "raster-confirmation.json"
+      ],
+      "sha256": {
+        "source.geometry.json": "f189a0350a857c0cb8155428ca02b5470d95f8ae42445889b1284cbc24a9e757",
+        "raster-spec.json": "8ce28f87ced8922ec11c53a6e17757c639e8c390e7f7b0c04d2b1de09ce5b9d8",
+        "raster-coverage.json": "8fd645fb1c720b3281447cfeaa8f0566c5ef62527773d7cfe943436dafa62fa7",
+        "raster-categories.json": "c33f7af1037109a63c0a4fc0387871ef28d48bcf848c3de3c01a0ff0eec465bc",
+        "color.png": "8b024b848a1e2ddac71e9ea3e4df5fb3139d3d35fb4244545281a1a4d44fa514",
+        "category.png": "2e9b06dc65a4dec84a3eb3124553ec93ca27c78221e64ab2177d0f1412cfcb20"
+      },
+      "elapsedMs": 0.21065199999975448
+    },
+    {
+      "dir": "diagonal-2x2",
+      "kind": "complete",
+      "scenarioId": "diagonal-x-y-1",
+      "spec": {
+        "width": 2,
+        "height": 2
+      },
+      "status": "complete",
+      "cells": 4,
+      "artifactCheck": {
+        "ok": true,
+        "sumFailures": 0,
+        "winnerFailures": 0,
+        "colorFailures": 0
+      },
+      "files": [
+        "source.geometry.json",
+        "raster-spec.json",
+        "raster-coverage.json",
+        "raster-categories.json",
+        "color.png",
+        "category.png",
+        "raster-confirmation.json"
+      ],
+      "sha256": {
+        "source.geometry.json": "f189a0350a857c0cb8155428ca02b5470d95f8ae42445889b1284cbc24a9e757",
+        "raster-spec.json": "369f1033f442a44c3f6e802041bfd142db54a45103f4f665053682c547227e15",
+        "raster-coverage.json": "8cc21d10733fd7abd0e215a9a8ac3d09574b84746f34bd08314e38dbb15fe691",
+        "raster-categories.json": "43155c2e9df24cb91bff76b133c268af106106d5161e65d308c81fdc7d60c718",
+        "color.png": "ec80543aac2dd96b672e1eaae75a51d230b935bb8f6005850e84748204a3ba91",
+        "category.png": "dd8de7b7fdd7accb7f132bcf38a2159566abf54fc99dff71b9de352ddf2cb049"
+      },
+      "elapsedMs": 0.497176999999283
+    },
+    {
+      "dir": "sliver-64",
+      "kind": "complete",
+      "scenarioId": "sliver-1-1000",
+      "spec": {
+        "width": 64,
+        "height": 64
+      },
+      "status": "complete",
+      "cells": 4096,
+      "artifactCheck": {
+        "ok": true,
+        "sumFailures": 0,
+        "winnerFailures": 0,
+        "colorFailures": 0
+      },
+      "files": [
+        "source.geometry.json",
+        "raster-spec.json",
+        "raster-coverage.json",
+        "raster-categories.json",
+        "color.png",
+        "category.png",
+        "raster-confirmation.json"
+      ],
+      "sha256": {
+        "source.geometry.json": "2e91d5c6ac958870e32662fe3dca1d42ae4bb9f09e048f82e65db6716bc7ec63",
+        "raster-spec.json": "9aa7351e3d8cc6fbddcd121b15e807222ddefcddce51dfab11355b2304fa50f9",
+        "raster-coverage.json": "aa8a8ccc21534ebb1aee9f1288c4e80785032254f64e993025ecb41eb1345613",
+        "raster-categories.json": "ff4d2e9e33abf9ed775ede5f625297caec7dc1e7c1e7f30fdf0ef6f6d7a06553",
+        "color.png": "4ba924b9fe56eb2519cce2a71d963cb9f9fea71e491cbd55ba12ecdd99b47433",
+        "category.png": "25d0cc8b05c8426a0499e7f0152bca92fe681f04c94f499105ea820b6720196f"
+      },
+      "elapsedMs": 96.10015099999964
+    },
+    {
+      "dir": "sliver-512",
+      "kind": "complete",
+      "scenarioId": "sliver-1-1000",
+      "spec": {
+        "width": 512,
+        "height": 512
+      },
+      "status": "complete",
+      "cells": 262144,
+      "artifactCheck": {
+        "ok": true,
+        "sumFailures": 0,
+        "winnerFailures": 0,
+        "colorFailures": 0
+      },
+      "files": [
+        "source.geometry.json",
+        "raster-spec.json",
+        "raster-coverage.json",
+        "raster-categories.json",
+        "color.png",
+        "category.png",
+        "raster-confirmation.json"
+      ],
+      "sha256": {
+        "source.geometry.json": "2e91d5c6ac958870e32662fe3dca1d42ae4bb9f09e048f82e65db6716bc7ec63",
+        "raster-spec.json": "9cbe5aeeae6ae8b6e3b656db5c37b19367454eeeacbbb508b0c00a7f22364fad",
+        "raster-coverage.json": "895ebbfe4f38c10c5679d5cc6833f0f2debedefa0ba1ae18d997478c40fec210",
+        "raster-categories.json": "17d3520c5665608babf73ecab5cfdebd84f7fd35061a890a2955c3a88f5d63b4",
+        "color.png": "1c935efa125a300fe0c29a6718e4fd80a5b6c33ca0befc09b6c969728cd77920",
+        "category.png": "6c0c9382ca2cdc1d7b35222355fad679eda222b2d49105dfd86392bd26c77fb1"
+      },
+      "elapsedMs": 5483.288920000001
+    },
+    {
+      "dir": "concave-u-1x2",
+      "kind": "complete",
+      "scenarioId": "concave-u-fragments",
+      "spec": {
+        "width": 1,
+        "height": 2
+      },
+      "status": "complete",
+      "cells": 2,
+      "artifactCheck": {
+        "ok": true,
+        "sumFailures": 0,
+        "winnerFailures": 0,
+        "colorFailures": 0
+      },
+      "files": [
+        "source.geometry.json",
+        "raster-spec.json",
+        "raster-coverage.json",
+        "raster-categories.json",
+        "color.png",
+        "category.png",
+        "raster-confirmation.json"
+      ],
+      "sha256": {
+        "source.geometry.json": "d7b7b40238a427d1b4b9f3abdb868f58944ce17199e93e08f950827bc98a90ed",
+        "raster-spec.json": "259d052c87d041adbb694b792d5af3f035d67dd58d6931823320fba52c7c4dc4",
+        "raster-coverage.json": "ef975c5e6d4a1e74caf246cb66a5fb1494329c3894d5307e914c73acc07e34fa",
+        "raster-categories.json": "8b7b3f95fad62a0daad7597f81c4eb74308cf023b7e7a7e40f3a1609ba0b56f6",
+        "color.png": "f9e3af51e037fbbffe2f0a5c60538a15d9882a2dd4276c4a4516e224ffc38035",
+        "category.png": "bb37aa822109946951d2cc88803209a8faa55ad84dcd7310675b32dd9c629f4a"
+      },
+      "elapsedMs": 0.2422439999991184
+    },
+    {
+      "dir": "concave-u-4x4",
+      "kind": "complete",
+      "scenarioId": "concave-u-fragments",
+      "spec": {
+        "width": 4,
+        "height": 4
+      },
+      "status": "complete",
+      "cells": 16,
+      "artifactCheck": {
+        "ok": true,
+        "sumFailures": 0,
+        "winnerFailures": 0,
+        "colorFailures": 0
+      },
+      "files": [
+        "source.geometry.json",
+        "raster-spec.json",
+        "raster-coverage.json",
+        "raster-categories.json",
+        "color.png",
+        "category.png",
+        "raster-confirmation.json"
+      ],
+      "sha256": {
+        "source.geometry.json": "d7b7b40238a427d1b4b9f3abdb868f58944ce17199e93e08f950827bc98a90ed",
+        "raster-spec.json": "45589bf86aa6394580d868635dba30fec2084b9d12d064e30d987dd0cd4bbd77",
+        "raster-coverage.json": "3843acdbe8de1190099932ad0d1c70951784abf6271b2130af2fe01e1bf893e1",
+        "raster-categories.json": "187ca5c39aa75ea011926460c2baaae3ebaef619c339178c6142c5e251ff71d8",
+        "color.png": "d298930861afbb5db26e6eb52adbb34881464c67349003663bf2de8c616abb09",
+        "category.png": "884ddd49ca36e02ce2c2279b88165e3ae94a37344a60524da587680d3a4fdd90"
+      },
+      "elapsedMs": 1.101394999999684
+    },
+    {
+      "dir": "negative-1x1",
+      "kind": "complete",
+      "scenarioId": "negative-partial-outside",
+      "spec": {
+        "width": 1,
+        "height": 1
+      },
+      "status": "complete",
+      "cells": 1,
+      "artifactCheck": {
+        "ok": true,
+        "sumFailures": 0,
+        "winnerFailures": 0,
+        "colorFailures": 0
+      },
+      "files": [
+        "source.geometry.json",
+        "raster-spec.json",
+        "raster-coverage.json",
+        "raster-categories.json",
+        "color.png",
+        "category.png",
+        "raster-confirmation.json"
+      ],
+      "sha256": {
+        "source.geometry.json": "f189a0350a857c0cb8155428ca02b5470d95f8ae42445889b1284cbc24a9e757",
+        "raster-spec.json": "21cf182500254f09bfa36130895177fafd973ef8d0465d714d538dd8e398b69a",
+        "raster-coverage.json": "53f4a768e9dc57270313cdfe16e81c77f9d1fe6b88d68548f5d49b7a0f8742b0",
+        "raster-categories.json": "d8635d4a37f53711ba233f3a1f8e33955e766b21839fe13ded58266490383002",
+        "color.png": "20d651ef3f3f45e20d78c768cc8428b943c62f88a45960829d55178750dfa0cb",
+        "category.png": "469cb75bfbf345a6a4c8a514d700bbe179f2488e766eb4f629a3728add6e71b4"
+      },
+      "elapsedMs": 0.1181269999997312
+    },
+    {
+      "dir": "shift-2x2",
+      "kind": "complete",
+      "scenarioId": "negative-partial-outside",
+      "spec": {
+        "width": 2,
+        "height": 2
+      },
+      "status": "complete",
+      "cells": 4,
+      "artifactCheck": {
+        "ok": true,
+        "sumFailures": 0,
+        "winnerFailures": 0,
+        "colorFailures": 0
+      },
+      "files": [
+        "source.geometry.json",
+        "raster-spec.json",
+        "raster-coverage.json",
+        "raster-categories.json",
+        "color.png",
+        "category.png",
+        "raster-confirmation.json"
+      ],
+      "sha256": {
+        "source.geometry.json": "f189a0350a857c0cb8155428ca02b5470d95f8ae42445889b1284cbc24a9e757",
+        "raster-spec.json": "c7bd86b55f0cf26bc52b3f2165b9e21ed537d31ae949e816e4cbde04c3f2f8fb",
+        "raster-coverage.json": "9aab731f3725b7706c1f17bc97f408798ff550261b6e3d73fba68322b45d7967",
+        "raster-categories.json": "538d79c0a1601b82d03027fd5fc0280550d43234b0abeea09ccc562d0fd25214",
+        "color.png": "ec64d97dcde0ec3c89b98883d5cc49880073ed34f5dbe45cd89517c4b63fa25f",
+        "category.png": "bb7030ec586b5f6fbaafd9e4381622d069410af60ae86d3a5783c87f9be7a48b"
+      },
+      "elapsedMs": 0.21410000000105356
+    },
+    {
+      "dir": "collinear-13x7",
+      "kind": "complete",
+      "scenarioId": "collinear-edges-12x6",
+      "spec": {
+        "width": 13,
+        "height": 7
+      },
+      "status": "complete",
+      "cells": 91,
+      "artifactCheck": {
+        "ok": true,
+        "sumFailures": 0,
+        "winnerFailures": 0,
+        "colorFailures": 0
+      },
+      "files": [
+        "source.geometry.json",
+        "raster-spec.json",
+        "raster-coverage.json",
+        "raster-categories.json",
+        "color.png",
+        "category.png",
+        "raster-confirmation.json"
+      ],
+      "sha256": {
+        "source.geometry.json": "4c3e52de951987dfa940d7766635fd03da8848fb1eb8f040bd5f5bd9e0667007",
+        "raster-spec.json": "ede7c4e10edb9e4babd2b0f75910065982c65ab75aa497c1145490440f50edb2",
+        "raster-coverage.json": "240edf1953df04d8665b7618b6325852aa5480b100dda6cb64ab4604c35bdeee",
+        "raster-categories.json": "053386f75c7d549d76b48fed5d24e46dc4b5ea538f2de6c77814cee08d5bc691",
+        "color.png": "2738083216f97d8daa0d1e526ea00e3df61047193155bb4f594cad459c2f71df",
+        "category.png": "e7c032677dba947f13733a0695048b425080d613d72f25d4deb318095b0eda7f"
+      },
+      "elapsedMs": 4.7317500000008295
+    },
+    {
+      "dir": "collinear-25x13",
+      "kind": "complete",
+      "scenarioId": "collinear-edges-12x6",
+      "spec": {
+        "width": 25,
+        "height": 13
+      },
+      "status": "complete",
+      "cells": 325,
+      "artifactCheck": {
+        "ok": true,
+        "sumFailures": 0,
+        "winnerFailures": 0,
+        "colorFailures": 0
+      },
+      "files": [
+        "source.geometry.json",
+        "raster-spec.json",
+        "raster-coverage.json",
+        "raster-categories.json",
+        "color.png",
+        "category.png",
+        "raster-confirmation.json"
+      ],
+      "sha256": {
+        "source.geometry.json": "4c3e52de951987dfa940d7766635fd03da8848fb1eb8f040bd5f5bd9e0667007",
+        "raster-spec.json": "938cedd223b2a1fe725847ce41c12abcc5bfa182b7f1290ef4e5ef123b9c7798",
+        "raster-coverage.json": "53c76ba6674afdeedcdce095c8ae6aac230ccfaa71c2686e71c984518127e59f",
+        "raster-categories.json": "ae856ec96d8f16f96062eb45be80f8dce982e47e8b52f8b2dbf66cfcf7353567",
+        "color.png": "de09183ea6683d26f50f3549514a24ce0b3decdac2963d9cb7b5ee97f773dfa5",
+        "category.png": "0bba936285d7c9419b28a47499e02738bb6932214b27e0319400077221c24366"
+      },
+      "elapsedMs": 14.750054000000091
+    },
+    {
+      "dir": "cancel-boundary",
+      "kind": "cancelled-partial",
+      "scenarioId": "cancel-demo",
+      "spec": {
+        "width": 2048,
+        "height": 2048
+      },
+      "status": "cancelled",
+      "cells": 4096,
+      "completedRows": 2,
+      "claimable": false,
+      "artifactCheck": {
+        "ok": true,
+        "sumFailures": 0,
+        "winnerFailures": 0,
+        "colorFailures": 0
+      },
+      "files": [
+        "source.geometry.json",
+        "raster-spec.json",
+        "raster-partial.json",
+        "raster-coverage.partial.json"
+      ],
+      "elapsedMs": 100.09664799999882
+    },
+    {
+      "dir": "oversized-budget",
+      "kind": "rejected",
+      "scenarioId": "budget-guard",
+      "spec": {
+        "width": 100000,
+        "height": 100000
+      },
+      "status": "rejected:budget-exceeded",
+      "files": [
+        "rejection.json"
+      ]
+    }
+  ],
+  "note": "独立复算：/opt/python-3.12/bin/python3 scripts/recompute-raster.py raster-output"
+}

@@ -1,0 +1,60 @@
+{
+  "format": "raster-spec",
+  "formatVersion": 1,
+  "runId": "negative-1x1",
+  "scenarioId": "negative-partial-outside",
+  "title": "负世界坐标输出矩形与部分域外（OUTSIDE 独立计 3/4，不补给最近区）",
+  "label": "neg-1x1",
+  "createdAt": "2026-12-05T02:27:34.334Z",
+  "source": {
+    "docId": "raster-diagonal-x+y=1",
+    "revision": 1,
+    "sourceFile": "source.geometry.json",
+    "sha256": "f189a0350a857c0cb8155428ca02b5470d95f8ae42445889b1284cbc24a9e757"
+  },
+  "rect": {
+    "minX": {
+      "n": "-1",
+      "d": "2"
+    },
+    "minY": {
+      "n": "-1",
+      "d": "2"
+    },
+    "maxX": {
+      "n": "1",
+      "d": "2"
+    },
+    "maxY": {
+      "n": "1",
+      "d": "2"
+    }
+  },
+  "width": 1,
+  "height": 1,
+  "maxPixels": 100000,
+  "cellWidth": {
+    "n": "1",
+    "d": "1"
+  },
+  "cellHeight": {
+    "n": "1",
+    "d": "1"
+  },
+  "pixelArea": {
+    "n": "1",
+    "d": "1"
+  },
+  "pixelConvention": "输出第 0 行在顶部；像素 (col,row) 对应世界半开矩形 [x0,x1)×[yBottom,yTop)，x0=minX+col*cellW、x1=minX+(col+1)*cellW、yTop=maxY-row*cellH、yBottom=maxY-(row+1)*cellH；边界为零测集，闭矩形裁剪面积与半开约定一致。",
+  "tieBreak": "赢家=覆盖分数最大类别；精确并列按 categories[].order 升序（= 源工程 doc.regions 稳定序），OUTSIDE 的 order 最大、永远最后。",
+  "colorRounding": "通道 = Σ category.rgb_channel * fraction（含 OUTSIDE 颜色）的精确有理值，非负半入四舍五入 floor(x+1/2) 到 0..255 整数。",
+  "outsideCategory": {
+    "id": "OUTSIDE",
+    "color": "#f3f5f9",
+    "rgb": [
+      243,
+      245,
+      249
+    ]
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "program": "scripts/recompute-raster.py",
+  "outDir": "/workspace/149-feature-4/raster-output",
+  "runs": [
+    {
+      "dir": "cancel-boundary",
+      "kind": "cancelled-partial",
+      "ok": true,
+      "cellsChecked": 4096,
+      "failures": [],
+      "failureCount": 0,
+      "counts": {
+        "sum": 0,
+        "winner": 0,
+        "color": 0,
+        "entries": 0,
+        "png": 0
+      }
+    },
+    {
+      "dir": "collinear-13x7",
+      "kind": "complete",
+      "ok": true,
+      "cellsChecked": 91,
+      "failures": [],
+      "failureCount": 0,
+      "counts": {
+        "sum": 0,
+        "winner": 0,
+        "color": 0,
+        "entries": 0,
+        "png": 0
+      }
+    },
+    {
+      "dir": "collinear-25x13",
+      "kind": "complete",
+      "ok": true,
+      "cellsChecked": 325,
+      "failures": [],
+      "failureCount": 0,
+      "counts": {
+        "sum": 0,
+        "winner": 0,
+        "color": 0,
+        "entries": 0,
+        "png": 0
+      }
+    },
+    {
+      "dir": "concave-u-1x2",
+      "kind": "complete",
+      "ok": true,
+      "cellsChecked": 2,
+      "failures": [],
+      "failureCount": 0,
+      "counts": {
+        "sum": 0,
+        "winner": 0,
+        "color": 0,
+        "entries": 0,
+        "png": 0
+      }
+    },
+    {
+      "dir": "concave-u-4x4",
+      "kind": "complete",
+      "ok": true,
+      "cellsChecked": 16,
+      "failures": [],
+      "failureCount": 0,
+      "counts": {
+        "sum": 0,
+        "winner": 0,
+        "color": 0,
+        "entries": 0,
+        "png": 0
+      }
+    },
+    {
+      "dir": "diagonal-1x1",
+      "kind": "complete",
+      "ok": true,
+      "cellsChecked": 1,
+      "failures": [],
+      "failureCount": 0,
+      "counts": {
+        "sum": 0,
+        "winner": 0,
+        "color": 0,
+        "entries": 0,
+        "png": 0
+      }
+    },
+    {
+      "dir": "diagonal-2x2",
+      "kind": "complete",
+      "ok": true,
+      "cellsChecked": 4,
+      "failures": [],
+      "failureCount": 0,
+      "counts": {
+        "sum": 0,
+        "winner": 0,
+        "color": 0,
+        "entries": 0,
+        "png": 0
+      }
+    },
+    {
+      "dir": "negative-1x1",
+      "kind": "complete",
+      "ok": true,
+      "cellsChecked": 1,
+      "failures": [],
+      "failureCount": 0,
+      "counts": {
+        "sum": 0,
+        "winner": 0,
+        "color": 0,
+        "entries": 0,
+        "png": 0
+      }
+    },
+    {
+      "dir": "oversized-budget",
+      "kind": "rejected",
+      "ok": true,
+      "cellsChecked": 0,
+      "failures": [],
+      "failureCount": 0,
+      "counts": {}
+    },
+    {
+      "dir": "shift-2x2",
+      "kind": "complete",
+      "ok": true,
+      "cellsChecked": 4,
+      "failures": [],
+      "failureCount": 0,
+      "counts": {
+        "sum": 0,
+        "winner": 0,
+        "color": 0,
+        "entries": 0,
+        "png": 0
+      }
+    },
+    {
+      "dir": "sliver-512",
+      "kind": "complete",
+      "ok": true,
+      "cellsChecked": 262144,
+      "failures": [],
+      "failureCount": 0,
+      "counts": {
+        "sum": 0,
+        "winner": 0,
+        "color": 0,
+        "entries": 0,
+        "png": 0
+      }
+    },
+    {
+      "dir": "sliver-64",
+      "kind": "complete",
+      "ok": true,
+      "cellsChecked": 4096,
+      "failures": [],
+      "failureCount": 0,
+      "counts": {
+        "sum": 0,
+        "winner": 0,
+        "color": 0,
+        "entries": 0,
+        "png": 0
+      }
+    }
+  ],
+  "allOk": true
+}

@@ -286,3 +286,57 @@ button { font-family: inherit; }
   .workspace { grid-template-columns: 250px minmax(0, 1fr) 290px; }
   .header-actions .btn { padding: 6px 9px; }
 }
+
+/* ---------- 面积栅格化弹窗 ---------- */
+.raster-modal { width: min(1300px, 97vw); max-height: 92vh; }
+.raster-body { padding: 14px 16px 18px; }
+.raster-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+.raster-col { min-width: 0; display: flex; flex-direction: column; }
+.raster-h { margin: 0 0 9px; font-size: 12.5px; color: #1e293b; border-left: 3px solid #6366f1; padding-left: 8px; line-height: 1.35; }
+.raster-scenario-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+.raster-rect-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.raster-dim-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.raster-col label { display: flex; flex-direction: column; gap: 3px; font-size: 10.5px; color: #64748b; font-weight: 700; letter-spacing: .2px; }
+.raster-col input {
+  padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 12.5px;
+  color: #0f172a; background: #f8fafc; width: 100%;
+}
+.raster-col input:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,.15); background: #fff; }
+.raster-run-row { display: flex; gap: 8px; margin: 10px 0 6px; }
+.raster-progress { margin: 6px 0 10px; display: flex; flex-direction: column; gap: 4px; }
+.raster-progress-bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.raster-progress-bar > div { height: 100%; background: linear-gradient(90deg, #6366f1, #8b5cf6); border-radius: 999px; transition: width .15s ease; }
+.raster-stats, .raster-export { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e2e8f0; }
+.raster-export-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.raster-export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 7px; }
+.ok-text { color: #15803d; font-weight: 700; }
+.bad-text { color: #b91c1c; font-weight: 700; }
+
+.raster-canvas-wrap {
+  display: flex; align-items: center; justify-content: center;
+  background:
+    linear-gradient(45deg, #eef2f7 25%, transparent 25%, transparent 75%, #eef2f7 75%),
+    linear-gradient(45deg, #eef2f7 25%, #f8fafc 25%, #f8fafc 75%, #eef2f7 75%);
+  background-size: 18px 18px; background-position: 0 0, 9px 9px;
+  border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px; min-height: 220px;
+}
+.raster-canvas {
+  width: 100%; height: auto; max-height: 64vh; object-fit: contain;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  cursor: crosshair; border-radius: 4px; box-shadow: 0 6px 20px rgba(15,23,42,.12); background: #e2e8f0;
+}
+.raster-placeholder { color: #64748b; font-size: 12.5px; line-height: 1.8; text-align: center; padding: 30px 16px; }
+
+.pixel-inspector { font-size: 12px; }
+.pixel-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; line-height: 1.75; margin-bottom: 10px; font-size: 11.5px; word-break: break-all; }
+.fragment-svg { width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; margin-bottom: 10px; }
+.raster-frac-list li { align-items: flex-start; gap: 8px; }
+.raster-frac-list li > span { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.raster-frac-list li strong { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.raster-frac-list .zero-row { opacity: .5; }
+
+@media (max-width: 1180px) {
+  .raster-grid { grid-template-columns: 1fr; }
+  .raster-modal { width: min(760px, 97vw); }
+  .raster-canvas { max-height: 46vh; }
+}

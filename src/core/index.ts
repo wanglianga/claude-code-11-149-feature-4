@@ -8,3 +8,7 @@ export * from './project';
 export * from './ops';
 export * from './scenario';
 export * from './verification';
+export * from './raster';
+export * from './raster-scenarios';
+export * from './raster-artifacts';
+export * from './raster-verification';

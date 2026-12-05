@@ -10,6 +10,9 @@
     "preview": "vite preview --host 0.0.0.0 --port 4173",
     "verify": "tsx scripts/verify-scenario.ts",
     "smoke": "tsx scripts/ssr-smoke.tsx",
+    "raster:export": "tsx scripts/raster-export.ts",
+    "raster:recompute": "python3 scripts/recompute-raster.py raster-output",
+    "raster": "npm run raster:export && npm run raster:recompute",
     "test": "vitest run",
     "test:watch": "vitest"
   },

@@ -1,0 +1,24 @@
+{
+  "format": "raster-rejection",
+  "formatVersion": 1,
+  "runId": "oversized-budget",
+  "createdAt": "2026-12-05T02:27:34.334Z",
+  "request": {
+    "rect": {
+      "minX": 0,
+      "minY": 0,
+      "maxX": 12,
+      "maxY": 6
+    },
+    "width": 100000,
+    "height": 100000,
+    "maxPixels": 1000000,
+    "pixelCount": 10000000000
+  },
+  "resolution": {
+    "ok": false,
+    "code": "budget-exceeded",
+    "message": "输出 100000×100000=10000000000 像素超过预算 1000000；请减小宽高或显式调高 maxPixels（≤ 8000000）"
+  },
+  "note": "超大输出预算被规格守卫拒绝；未创建栅格运行、未生成覆盖/PNG，避免 OOM 与长任务。"
+}

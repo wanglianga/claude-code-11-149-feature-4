@@ -1,0 +1,57 @@
+{
+  "format": "raster-confirmation",
+  "formatVersion": 1,
+  "runId": "sliver-64",
+  "scenarioId": "sliver-1-1000",
+  "status": "complete",
+  "createdAt": "2026-12-05T02:27:34.334Z",
+  "generator": "scripts/raster-export.ts",
+  "files": {
+    "source": "source.geometry.json",
+    "spec": "raster-spec.json",
+    "coverage": "raster-coverage.json",
+    "categories": "raster-categories.json",
+    "colorPng": "color.png",
+    "categoryPng": "category.png"
+  },
+  "source": {
+    "docId": "raster-sliver-1-1000",
+    "revision": 2,
+    "sha256": "2e91d5c6ac958870e32662fe3dca1d42ae4bb9f09e048f82e65db6716bc7ec63"
+  },
+  "checks": {
+    "cells": 4096,
+    "coverageEntries": 4160,
+    "sumExactOneEveryCell": true,
+    "winnerRuleApplied": true,
+    "colorsReproducibleFromFractions": true,
+    "geometryIndependentRecompute": "scripts/recompute-raster.py（独立 Fraction 裁剪复算）"
+  },
+  "stats": {
+    "width": 64,
+    "height": 64,
+    "pixels": 4096,
+    "regionCount": 2,
+    "sourceEdgeCount": 8,
+    "buildMs": 0.030671999999867694,
+    "candidateRegionTests": 4160,
+    "edgePlaneTests": 66560,
+    "crossings": 32508,
+    "fragments": 4160,
+    "coverageEntries": 4160,
+    "maxEntriesPerCell": 2,
+    "sumMismatches": 0,
+    "domainMismatches": 0,
+    "completedRows": 64,
+    "cancelled": false,
+    "elapsedMs": 96.10015099999964
+  },
+  "fileSha256": {
+    "source.geometry.json": "2e91d5c6ac958870e32662fe3dca1d42ae4bb9f09e048f82e65db6716bc7ec63",
+    "raster-spec.json": "9aa7351e3d8cc6fbddcd121b15e807222ddefcddce51dfab11355b2304fa50f9",
+    "raster-coverage.json": "aa8a8ccc21534ebb1aee9f1288c4e80785032254f64e993025ecb41eb1345613",
+    "raster-categories.json": "ff4d2e9e33abf9ed775ede5f625297caec7dc1e7c1e7f30fdf0ef6f6d7a06553",
+    "color.png": "4ba924b9fe56eb2519cce2a71d963cb9f9fea71e491cbd55ba12ecdd99b47433",
+    "category.png": "25d0cc8b05c8426a0499e7f0152bca92fe681f04c94f499105ea820b6720196f"
+  }
+}

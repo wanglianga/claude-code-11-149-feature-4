@@ -1,0 +1,686 @@
+{
+  "format": "rational-subdivision-project",
+  "formatVersion": 1,
+  "id": "proj-canonical-12x6",
+  "name": "基准域 12×6（三条竖带→中带横分→拖点→合并）",
+  "domain": {
+    "minX": {
+      "__rat_rational__": true,
+      "n": "0",
+      "d": "1"
+    },
+    "minY": {
+      "__rat_rational__": true,
+      "n": "0",
+      "d": "1"
+    },
+    "maxX": {
+      "__rat_rational__": true,
+      "n": "12",
+      "d": "1"
+    },
+    "maxY": {
+      "__rat_rational__": true,
+      "n": "6",
+      "d": "1"
+    }
+  },
+  "vertices": {
+    "V-D00": {
+      "id": "V-D00",
+      "x": {
+        "__rat_rational__": true,
+        "n": "0",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "0",
+        "d": "1"
+      },
+      "kind": "corner",
+      "note": "域角（固定，不可拖动）"
+    },
+    "V-D10": {
+      "id": "V-D10",
+      "x": {
+        "__rat_rational__": true,
+        "n": "12",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "0",
+        "d": "1"
+      },
+      "kind": "corner",
+      "note": "域角（固定，不可拖动）"
+    },
+    "V-D11": {
+      "id": "V-D11",
+      "x": {
+        "__rat_rational__": true,
+        "n": "12",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "6",
+        "d": "1"
+      },
+      "kind": "corner",
+      "note": "域角（固定，不可拖动）"
+    },
+    "V-D01": {
+      "id": "V-D01",
+      "x": {
+        "__rat_rational__": true,
+        "n": "0",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "6",
+        "d": "1"
+      },
+      "kind": "corner",
+      "note": "域角（固定，不可拖动）"
+    },
+    "V-B4": {
+      "id": "V-B4",
+      "x": {
+        "__rat_rational__": true,
+        "n": "4",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "0",
+        "d": "1"
+      },
+      "kind": "boundary",
+      "note": "切分端点（op OP-CUT-V4），位于边 V-D00-V-D10 内部"
+    },
+    "V-T4": {
+      "id": "V-T4",
+      "x": {
+        "__rat_rational__": true,
+        "n": "4",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "6",
+        "d": "1"
+      },
+      "kind": "boundary",
+      "note": "切分端点（op OP-CUT-V4），位于边 V-D11-V-D01 内部"
+    },
+    "V-B8": {
+      "id": "V-B8",
+      "x": {
+        "__rat_rational__": true,
+        "n": "8",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "0",
+        "d": "1"
+      },
+      "kind": "boundary",
+      "note": "切分端点（op OP-CUT-V8），位于边 V-B4-V-D10 内部"
+    },
+    "V-T8": {
+      "id": "V-T8",
+      "x": {
+        "__rat_rational__": true,
+        "n": "8",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "6",
+        "d": "1"
+      },
+      "kind": "boundary",
+      "note": "切分端点（op OP-CUT-V8），位于边 V-D11-V-T4 内部"
+    },
+    "V-MW": {
+      "id": "V-MW",
+      "x": {
+        "__rat_rational__": true,
+        "n": "4",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "2",
+        "d": "1"
+      },
+      "kind": "interior",
+      "note": "切分端点（op OP-CUT-MID-H），位于边 V-T4-V-B4 内部"
+    },
+    "V-ME": {
+      "id": "V-ME",
+      "x": {
+        "__rat_rational__": true,
+        "n": "8",
+        "d": "1"
+      },
+      "y": {
+        "__rat_rational__": true,
+        "n": "3",
+        "d": "1"
+      },
+      "kind": "interior",
+      "note": "切分端点（op OP-CUT-MID-H），位于边 V-B8-V-T8 内部"
+    }
+  },
+  "regions": [
+    {
+      "id": "R-E",
+      "name": "东带",
+      "color": "#7ee0a8",
+      "ring": [
+        "V-B8",
+        "V-D10",
+        "V-D11",
+        "V-T8",
+        "V-ME"
+      ],
+      "lineage": {
+        "bornBy": "split",
+        "opId": "OP-CUT-V8",
+        "parentId": "R-REST",
+        "note": "由「东余带」沿有理折线切分产生（弧侧一）"
+      }
+    },
+    {
+      "id": "R-M-S",
+      "name": "中带·南",
+      "color": "#f28bb8",
+      "ring": [
+        "V-MW",
+        "V-B4",
+        "V-B8",
+        "V-ME"
+      ],
+      "lineage": {
+        "bornBy": "split",
+        "opId": "OP-CUT-MID-H",
+        "parentId": "R-M",
+        "note": "由「中带」沿有理折线切分产生（弧侧一）"
+      }
+    },
+    {
+      "id": "R-M-N",
+      "name": "中带·北",
+      "color": "#6fd8e0",
+      "ring": [
+        "V-MW",
+        "V-ME",
+        "V-T8",
+        "V-T4"
+      ],
+      "lineage": {
+        "bornBy": "split",
+        "opId": "OP-CUT-MID-H",
+        "parentId": "R-M",
+        "note": "由「中带」沿有理折线切分产生（弧侧二）"
+      }
+    },
+    {
+      "id": "R-W",
+      "name": "西带",
+      "color": "#7c9eff",
+      "ring": [
+        "V-B4",
+        "V-MW",
+        "V-T4",
+        "V-D01",
+        "V-D00"
+      ],
+      "lineage": {
+        "bornBy": "split",
+        "opId": "OP-CUT-V4",
+        "parentId": "R-DOMAIN",
+        "note": "由「全域地块」沿有理折线切分产生（弧侧二）"
+      }
+    }
+  ],
+  "edgeRegistry": {
+    "E1": {
+      "id": "E1",
+      "key": "V-D00|V-D10",
+      "a": "V-D00",
+      "b": "V-D10",
+      "retired": true,
+      "provenance": {
+        "kind": "seed-domain",
+        "opId": "OP-CREATE",
+        "note": "初始域外边"
+      }
+    },
+    "E2": {
+      "id": "E2",
+      "key": "V-D10|V-D11",
+      "a": "V-D10",
+      "b": "V-D11",
+      "retired": false,
+      "provenance": {
+        "kind": "seed-domain",
+        "opId": "OP-CREATE",
+        "note": "初始域外边"
+      }
+    },
+    "E3": {
+      "id": "E3",
+      "key": "V-D01|V-D11",
+      "a": "V-D01",
+      "b": "V-D11",
+      "retired": true,
+      "provenance": {
+        "kind": "seed-domain",
+        "opId": "OP-CREATE",
+        "note": "初始域外边"
+      }
+    },
+    "E4": {
+      "id": "E4",
+      "key": "V-D00|V-D01",
+      "a": "V-D00",
+      "b": "V-D01",
+      "retired": false,
+      "provenance": {
+        "kind": "seed-domain",
+        "opId": "OP-CREATE",
+        "note": "初始域外边"
+      }
+    },
+    "E5": {
+      "id": "E5",
+      "key": "V-B4|V-D10",
+      "a": "V-B4",
+      "b": "V-D10",
+      "retired": true,
+      "provenance": {
+        "kind": "split-subdivided",
+        "opId": "OP-CUT-V4",
+        "fromEdgeId": "E1",
+        "atVertexId": "V-D10",
+        "note": "原边 V-D00|V-D10 被切分点细分"
+      }
+    },
+    "E6": {
+      "id": "E6",
+      "key": "V-D11|V-T4",
+      "a": "V-D11",
+      "b": "V-T4",
+      "retired": true,
+      "provenance": {
+        "kind": "split-subdivided",
+        "opId": "OP-CUT-V4",
+        "fromEdgeId": "E3",
+        "atVertexId": "V-D11",
+        "note": "原边 V-D01|V-D11 被切分点细分"
+      }
+    },
+    "E7": {
+      "id": "E7",
+      "key": "V-B4|V-T4",
+      "a": "V-B4",
+      "b": "V-T4",
+      "retired": true,
+      "provenance": {
+        "kind": "cut-chain",
+        "opId": "OP-CUT-V4",
+        "note": "分区折线产生的内部共边"
+      }
+    },
+    "E8": {
+      "id": "E8",
+      "key": "V-D01|V-T4",
+      "a": "V-D01",
+      "b": "V-T4",
+      "retired": false,
+      "provenance": {
+        "kind": "split-subdivided",
+        "opId": "OP-CUT-V4",
+        "fromEdgeId": "E3",
+        "atVertexId": "V-T4",
+        "note": "原边 V-D01|V-D11 被切分点细分"
+      }
+    },
+    "E9": {
+      "id": "E9",
+      "key": "V-B4|V-D00",
+      "a": "V-B4",
+      "b": "V-D00",
+      "retired": false,
+      "provenance": {
+        "kind": "split-subdivided",
+        "opId": "OP-CUT-V4",
+        "fromEdgeId": "E1",
+        "atVertexId": "V-B4",
+        "note": "原边 V-D00|V-D10 被切分点细分"
+      }
+    },
+    "E10": {
+      "id": "E10",
+      "key": "V-B8|V-D10",
+      "a": "V-B8",
+      "b": "V-D10",
+      "retired": false,
+      "provenance": {
+        "kind": "split-subdivided",
+        "opId": "OP-CUT-V8",
+        "fromEdgeId": "E5",
+        "atVertexId": "V-D10",
+        "note": "原边 V-B4|V-D10 被切分点细分"
+      }
+    },
+    "E11": {
+      "id": "E11",
+      "key": "V-D11|V-T8",
+      "a": "V-D11",
+      "b": "V-T8",
+      "retired": false,
+      "provenance": {
+        "kind": "split-subdivided",
+        "opId": "OP-CUT-V8",
+        "fromEdgeId": "E6",
+        "atVertexId": "V-T8",
+        "note": "原边 V-D11|V-T4 被切分点细分"
+      }
+    },
+    "E12": {
+      "id": "E12",
+      "key": "V-B8|V-T8",
+      "a": "V-B8",
+      "b": "V-T8",
+      "retired": true,
+      "provenance": {
+        "kind": "cut-chain",
+        "opId": "OP-CUT-V8",
+        "note": "分区折线产生的内部共边"
+      }
+    },
+    "E13": {
+      "id": "E13",
+      "key": "V-T4|V-T8",
+      "a": "V-T4",
+      "b": "V-T8",
+      "retired": false,
+      "provenance": {
+        "kind": "split-subdivided",
+        "opId": "OP-CUT-V8",
+        "fromEdgeId": "E6",
+        "atVertexId": "V-T4",
+        "note": "原边 V-D11|V-T4 被切分点细分"
+      }
+    },
+    "E14": {
+      "id": "E14",
+      "key": "V-B4|V-B8",
+      "a": "V-B4",
+      "b": "V-B8",
+      "retired": false,
+      "provenance": {
+        "kind": "split-subdivided",
+        "opId": "OP-CUT-V8",
+        "fromEdgeId": "E5",
+        "atVertexId": "V-B8",
+        "note": "原边 V-B4|V-D10 被切分点细分"
+      }
+    },
+    "E15": {
+      "id": "E15",
+      "key": "V-ME|V-T8",
+      "a": "V-ME",
+      "b": "V-T8",
+      "retired": false,
+      "provenance": {
+        "kind": "split-subdivided",
+        "opId": "OP-CUT-MID-H",
+        "fromEdgeId": "E12",
+        "atVertexId": "V-T8",
+        "note": "原边 V-B8|V-T8 被切分点细分"
+      }
+    },
+    "E16": {
+      "id": "E16",
+      "key": "V-B8|V-ME",
+      "a": "V-B8",
+      "b": "V-ME",
+      "retired": false,
+      "provenance": {
+        "kind": "split-subdivided",
+        "opId": "OP-CUT-MID-H",
+        "fromEdgeId": "E12",
+        "atVertexId": "V-ME",
+        "note": "原边 V-B8|V-T8 被切分点细分"
+      }
+    },
+    "E17": {
+      "id": "E17",
+      "key": "V-B4|V-MW",
+      "a": "V-B4",
+      "b": "V-MW",
+      "retired": false,
+      "provenance": {
+        "kind": "split-subdivided",
+        "opId": "OP-CUT-MID-H",
+        "fromEdgeId": "E7",
+        "atVertexId": "V-MW",
+        "note": "原边 V-B4|V-T4 被切分点细分"
+      }
+    },
+    "E18": {
+      "id": "E18",
+      "key": "V-ME|V-MW",
+      "a": "V-ME",
+      "b": "V-MW",
+      "retired": false,
+      "provenance": {
+        "kind": "cut-chain",
+        "opId": "OP-CUT-MID-H",
+        "note": "分区折线产生的内部共边"
+      }
+    },
+    "E19": {
+      "id": "E19",
+      "key": "V-MW|V-T4",
+      "a": "V-MW",
+      "b": "V-T4",
+      "retired": false,
+      "provenance": {
+        "kind": "split-subdivided",
+        "opId": "OP-CUT-MID-H",
+        "fromEdgeId": "E7",
+        "atVertexId": "V-T4",
+        "note": "原边 V-B4|V-T4 被切分点细分"
+      }
+    }
+  },
+  "edgeKeyIndex": {
+    "V-D00|V-D10": "E1",
+    "V-D10|V-D11": "E2",
+    "V-D01|V-D11": "E3",
+    "V-D00|V-D01": "E4",
+    "V-B4|V-D10": "E5",
+    "V-D11|V-T4": "E6",
+    "V-B4|V-T4": "E7",
+    "V-D01|V-T4": "E8",
+    "V-B4|V-D00": "E9",
+    "V-B8|V-D10": "E10",
+    "V-D11|V-T8": "E11",
+    "V-B8|V-T8": "E12",
+    "V-T4|V-T8": "E13",
+    "V-B4|V-B8": "E14",
+    "V-ME|V-T8": "E15",
+    "V-B8|V-ME": "E16",
+    "V-B4|V-MW": "E17",
+    "V-ME|V-MW": "E18",
+    "V-MW|V-T4": "E19"
+  },
+  "regionGraveyard": [
+    {
+      "id": "R-DOMAIN",
+      "name": "全域地块",
+      "color": "#7c9eff",
+      "area": {
+        "n": "72",
+        "d": "1"
+      },
+      "reason": "split-replaced",
+      "successorIds": [
+        "R-REST",
+        "R-W"
+      ],
+      "opId": "OP-CUT-V4",
+      "at": "2026-12-05T02:27:34.348Z",
+      "note": "区域身份仅在切分替换时移除，来源由两个子区 lineage.parentId 与本墓碑保留"
+    },
+    {
+      "id": "R-REST",
+      "name": "东余带",
+      "color": "#ffb86b",
+      "area": {
+        "n": "48",
+        "d": "1"
+      },
+      "reason": "split-replaced",
+      "successorIds": [
+        "R-E",
+        "R-M"
+      ],
+      "opId": "OP-CUT-V8",
+      "at": "2026-12-05T02:27:34.348Z",
+      "note": "区域身份仅在切分替换时移除，来源由两个子区 lineage.parentId 与本墓碑保留"
+    },
+    {
+      "id": "R-M",
+      "name": "中带",
+      "color": "#b79cff",
+      "area": {
+        "n": "24",
+        "d": "1"
+      },
+      "reason": "split-replaced",
+      "successorIds": [
+        "R-M-S",
+        "R-M-N"
+      ],
+      "opId": "OP-CUT-MID-H",
+      "at": "2026-12-05T02:27:34.349Z",
+      "note": "区域身份仅在切分替换时移除，来源由两个子区 lineage.parentId 与本墓碑保留"
+    }
+  ],
+  "opLog": [
+    {
+      "seq": 1,
+      "opId": "OP-CREATE",
+      "kind": "create",
+      "label": "创建工程：12×6 有理闭矩形，初始一个区域",
+      "at": "2026-01-01T00:00:00.000Z",
+      "regionIds": [
+        "R-DOMAIN"
+      ],
+      "vertexIds": [
+        "V-D00",
+        "V-D10",
+        "V-D11",
+        "V-D01"
+      ],
+      "detail": "域面积 72"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-05T02:27:34.348Z",
+      "opId": "OP-CUT-V4",
+      "kind": "split",
+      "label": "折线分区：「全域地块」→「东余带」+「西带」",
+      "regionIds": [
+        "R-DOMAIN",
+        "R-REST",
+        "R-W"
+      ],
+      "vertexIds": [
+        "V-B4",
+        "V-T4"
+      ],
+      "edgeIds": [
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9"
+      ],
+      "detail": "折线 2 点；新增边身份 5 条；传播修补邻环 0 个"
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-05T02:27:34.348Z",
+      "opId": "OP-CUT-V8",
+      "kind": "split",
+      "label": "折线分区：「东余带」→「东带」+「中带」",
+      "regionIds": [
+        "R-REST",
+        "R-E",
+        "R-M"
+      ],
+      "vertexIds": [
+        "V-B8",
+        "V-T8"
+      ],
+      "edgeIds": [
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14"
+      ],
+      "detail": "折线 2 点；新增边身份 5 条；传播修补邻环 0 个"
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-05T02:27:34.349Z",
+      "opId": "OP-CUT-MID-H",
+      "kind": "split",
+      "label": "折线分区：「中带」→「中带·南」+「中带·北」",
+      "regionIds": [
+        "R-M",
+        "R-M-S",
+        "R-M-N"
+      ],
+      "vertexIds": [
+        "V-MW",
+        "V-ME"
+      ],
+      "edgeIds": [
+        "E15",
+        "E16",
+        "E17",
+        "E18",
+        "E19"
+      ],
+      "detail": "折线 2 点；新增边身份 5 条；传播修补邻环 2 个"
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-05T02:27:34.350Z",
+      "opId": "RASTER-COLLINEAR-DRAG",
+      "kind": "drag-vertex",
+      "label": "拖动顶点 V-MW → (4, 2)",
+      "vertexIds": [
+        "V-MW"
+      ],
+      "detail": "从 (4, 3) 移动；所有引用该顶点的区环与共边同版更新"
+    }
+  ],
+  "seq": 19,
+  "revision": 5,
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-12-05T02:27:34.350Z"
+}

@@ -1,0 +1,77 @@
+{
+  "format": "raster-partial",
+  "formatVersion": 1,
+  "runId": "cancel-boundary",
+  "status": "cancelled",
+  "createdAt": "2026-12-05T02:27:34.334Z",
+  "generator": "scripts/raster-export.ts",
+  "spec": {
+    "format": "raster-spec",
+    "formatVersion": 1,
+    "runId": "cancel-boundary",
+    "label": "cancel-boundary-2048",
+    "createdAt": "2026-12-05T02:27:34.334Z",
+    "source": {
+      "docId": "proj-canonical-12x6",
+      "revision": 1,
+      "sourceFile": "source.geometry.json"
+    },
+    "rect": {
+      "minX": {
+        "n": "0",
+        "d": "1"
+      },
+      "minY": {
+        "n": "0",
+        "d": "1"
+      },
+      "maxX": {
+        "n": "12",
+        "d": "1"
+      },
+      "maxY": {
+        "n": "6",
+        "d": "1"
+      }
+    },
+    "width": 2048,
+    "height": 2048,
+    "maxPixels": 8000000,
+    "cellWidth": {
+      "n": "3",
+      "d": "512"
+    },
+    "cellHeight": {
+      "n": "3",
+      "d": "1024"
+    },
+    "pixelArea": {
+      "n": "9",
+      "d": "524288"
+    },
+    "pixelConvention": "输出第 0 行在顶部；像素 (col,row) 对应世界半开矩形 [x0,x1)×[yBottom,yTop)，x0=minX+col*cellW、x1=minX+(col+1)*cellW、yTop=maxY-row*cellH、yBottom=maxY-(row+1)*cellH；边界为零测集，闭矩形裁剪面积与半开约定一致。",
+    "tieBreak": "赢家=覆盖分数最大类别；精确并列按 categories[].order 升序（= 源工程 doc.regions 稳定序），OUTSIDE 的 order 最大、永远最后。",
+    "colorRounding": "通道 = Σ category.rgb_channel * fraction（含 OUTSIDE 颜色）的精确有理值，非负半入四舍五入 floor(x+1/2) 到 0..255 整数。",
+    "outsideCategory": {
+      "id": "OUTSIDE",
+      "color": "#f3f5f9",
+      "rgb": [
+        243,
+        245,
+        249
+      ]
+    }
+  },
+  "coverageFile": "raster-coverage.partial.json",
+  "completedRows": 2,
+  "totalRows": 2048,
+  "computedCells": 4096,
+  "boundary": {
+    "completedRows": 2,
+    "nextRow": 2,
+    "rowConvention": "row0=top",
+    "lastCompletedRow": 1
+  },
+  "claimable": false,
+  "note": "栅格运行被取消：仅前 2 行（4096 像素）已精确计算，边界为明确的整行边界；运行未完成，目录中没有 raster-confirmation.json，该 partial 文件不得作为导出结果被领取或拼接。"
+}

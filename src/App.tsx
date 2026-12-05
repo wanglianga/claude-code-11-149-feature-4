@@ -9,6 +9,7 @@ import { RegionPanel } from './components/RegionPanel';
 import { Inspector } from './components/Inspector';
 import { AuditPanel } from './components/AuditPanel';
 import { SavedProjectsModal, VerifyModal } from './components/Modals';
+import { RasterModal } from './components/RasterModal';
 import { useWorkbench, workbench } from './store/workbench';
 import { serializeDoc, parseDoc, sourceFileName } from './core/serialize';
 import { rebuildAndVerify, buildEdgeTable, classifyPoint, validateDoc } from './core/topology';
@@ -33,6 +34,7 @@ export default function App() {
   const [drag, setDrag] = useState<DragState | null>(null);
   const [showSaved, setShowSaved] = useState(false);
   const [showVerify, setShowVerify] = useState(false);
+  const [showRaster, setShowRaster] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [demoStep, setDemoStep] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -290,6 +292,7 @@ export default function App() {
         return;
       }
       if (e.key === 'Escape') {
+        if (showRaster) { setShowRaster(false); return; }
         if (showSaved) { setShowSaved(false); return; }
         if (showVerify) { setShowVerify(false); return; }
         if (drag) { setDrag(null); return; }
@@ -305,7 +308,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [tool, splitPoints.length, mergePicks.length, drag, showSaved, showVerify]);
+  }, [tool, splitPoints.length, mergePicks.length, drag, showSaved, showVerify, showRaster]);
 
   const saveLabel =
     state.saveState === 'saving' ? '自动保存中…' : state.saveState === 'saved' ? `已自动保存 ${state.savedAt ? new Date(state.savedAt).toLocaleTimeString() : ''}` : state.saveState === 'error' ? '保存异常' : '未保存';
@@ -361,6 +364,7 @@ export default function App() {
           <button type="button" className="btn btn-primary" onClick={handleDemo} disabled={state.demoRunning}>
             {state.demoRunning ? `演练中：${demoStep ?? ''}` : '▶ 基准演练（题目流程）'}
           </button>
+          <button type="button" className="btn" onClick={() => setShowRaster(true)} title="按精确面积把分区栅格化为覆盖分数/类别/PNG/JSON">▦ 面积栅格导出</button>
           <button type="button" className="btn" onClick={() => setShowVerify(true)}>✔ 交付核验</button>
           <button type="button" className="btn" onClick={handleSaveIdb}>💾 保存 IDB</button>
           <button type="button" className="btn" onClick={() => setShowSaved(true)}>📂 已存工程</button>
@@ -454,6 +458,7 @@ export default function App() {
 
       <SavedProjectsModal open={showSaved} onClose={() => setShowSaved(false)} onOpened={() => setSelection(null)} />
       <VerifyModal open={showVerify} onClose={() => setShowVerify(false)} />
+      <RasterModal open={showRaster} onClose={() => setShowRaster(false)} />
     </div>
   );
 }

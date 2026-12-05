@@ -1,0 +1,60 @@
+{
+  "format": "raster-spec",
+  "formatVersion": 1,
+  "runId": "sliver-512",
+  "scenarioId": "sliver-1-1000",
+  "title": "x=1/1000 窄条：64×64 与 512×512 均保非零面积覆盖",
+  "label": "sliver-512",
+  "createdAt": "2026-12-05T02:27:34.334Z",
+  "source": {
+    "docId": "raster-sliver-1-1000",
+    "revision": 2,
+    "sourceFile": "source.geometry.json",
+    "sha256": "2e91d5c6ac958870e32662fe3dca1d42ae4bb9f09e048f82e65db6716bc7ec63"
+  },
+  "rect": {
+    "minX": {
+      "n": "0",
+      "d": "1"
+    },
+    "minY": {
+      "n": "0",
+      "d": "1"
+    },
+    "maxX": {
+      "n": "1",
+      "d": "1"
+    },
+    "maxY": {
+      "n": "1",
+      "d": "1"
+    }
+  },
+  "width": 512,
+  "height": 512,
+  "maxPixels": 1000000,
+  "cellWidth": {
+    "n": "1",
+    "d": "512"
+  },
+  "cellHeight": {
+    "n": "1",
+    "d": "512"
+  },
+  "pixelArea": {
+    "n": "1",
+    "d": "262144"
+  },
+  "pixelConvention": "输出第 0 行在顶部；像素 (col,row) 对应世界半开矩形 [x0,x1)×[yBottom,yTop)，x0=minX+col*cellW、x1=minX+(col+1)*cellW、yTop=maxY-row*cellH、yBottom=maxY-(row+1)*cellH；边界为零测集，闭矩形裁剪面积与半开约定一致。",
+  "tieBreak": "赢家=覆盖分数最大类别；精确并列按 categories[].order 升序（= 源工程 doc.regions 稳定序），OUTSIDE 的 order 最大、永远最后。",
+  "colorRounding": "通道 = Σ category.rgb_channel * fraction（含 OUTSIDE 颜色）的精确有理值，非负半入四舍五入 floor(x+1/2) 到 0..255 整数。",
+  "outsideCategory": {
+    "id": "OUTSIDE",
+    "color": "#f3f5f9",
+    "rgb": [
+      243,
+      245,
+      249
+    ]
+  }
+}
